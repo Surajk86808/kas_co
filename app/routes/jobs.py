@@ -32,6 +32,6 @@ def run_job(db: Session = Depends(get_db)):
     return ETLRunOut(job_id=job_id, status=job.status)
 
 
-@router.get("/jobs", response_model=list[ETLJobOut])
+@router.get("/", response_model=list[ETLJobOut])
 def list_jobs(limit: int = 20, db: Session = Depends(get_db)):
     return db.query(ETLJob).order_by(ETLJob.started_at.desc()).limit(limit).all()
