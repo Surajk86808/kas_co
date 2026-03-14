@@ -22,6 +22,7 @@ def run_job(db: Session = Depends(get_db)):
         job.status = "success"
         job.records_processed = count
     except Exception as e:
+        db.rollback()
         job.status = "failed"
         job.error_message = str(e)
     finally:

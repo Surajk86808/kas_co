@@ -15,7 +15,7 @@ class CryptoAssetOut(BaseModel):
     category: Optional[str] = None
     founding_year: Optional[int] = None
     origin_country: Optional[str] = None
-    last_updated: datetime
+    last_updated: Optional[datetime] = None
 
 
 class ETLJobOut(BaseModel):
